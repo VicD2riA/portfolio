@@ -74,6 +74,10 @@
   .lead{margin-top:16px;color:var(--muted);max-width:620px}
 
   .subhead{margin-top:14px;font-size:clamp(18px,2vw,22px);font-weight:500;color:var(--ice);letter-spacing:.01em}
+  .can{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .can .card{padding:24px}
+  .can h3{font-size:18px;font-weight:500;margin:10px 0 6px}
+  .can p{color:var(--muted);font-size:14px}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   .card{padding:30px;border-radius:24px;background:var(--glass);border:1px solid var(--line);transition:.25s}
   .card:hover{background:var(--glass2);transform:translateY(-3px)}
@@ -143,6 +147,7 @@
     .badge{left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap}
     .stats{grid-template-columns:repeat(2,1fr)}
     .cards,.skills{grid-template-columns:1fr}
+    .can{grid-template-columns:1fr 1fr}
     section{padding:72px 0}
   }
 </style>
@@ -154,7 +159,7 @@
   <div class="wrap">
     <a href="#top" class="logo">Nattawat<span>.</span>dev</a>
     <div class="links">
-      <a href="#about">Why me</a><a href="#highlight">Highlight</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#languages">Languages</a>
+      <a href="#capabilities">What I do</a><a href="#about">Why me</a><a href="#highlight">Highlight</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#languages">Languages</a>
     </div>
     <a href="#contact" class="btn btn-primary">Contact</a>
   </div>
@@ -194,6 +199,26 @@
     <span>Vue.js</span><span>JavaScript</span><span>TypeScript</span><span>Automated Testing</span><span>Git</span><span>HTML / CSS</span><span>UX/UI Design</span><span>Requirements Analysis</span><span>Microsoft Azure</span><span>SQL</span>
   </div>
 </div>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">What I can do</div>
+      <h2>What I bring<br><em>to the table.</em></h2>
+      <p class="lead">Exploring my capabilities across software development, system improvement, and technical problem-solving.</p>
+    </div>
+    <div class="can">
+      <div class="card reveal"><div class="num">01</div><h3>Web Development</h3><p>Develop and improve websites and web applications.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>Front-End Development</h3><p>Build efficient, user-friendly interfaces.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>Back-End Development</h3><p>Develop and manage system-side processes.</p></div>
+      <div class="card reveal"><div class="num">04</div><h3>UI/UX Design</h3><p>Analyze and design screens that are easy to use.</p></div>
+      <div class="card reveal"><div class="num">05</div><h3>Software Testing</h3><p>Inspect and test software quality.</p></div>
+      <div class="card reveal"><div class="num">06</div><h3>System Analysis</h3><p>Analyze requirements and business workflows.</p></div>
+      <div class="card reveal"><div class="num">07</div><h3>Technical Support</h3><p>Diagnose and resolve technical issues.</p></div>
+      <div class="card reveal"><div class="num">08</div><h3>Cloud Management</h3><p>Foundational experience with cloud services.</p></div>
+    </div>
+  </div>
+</section>
 
 <section id="about">
   <div class="wrap">
