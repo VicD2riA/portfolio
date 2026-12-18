@@ -78,6 +78,12 @@
   .can .card{padding:24px}
   .can h3{font-size:18px;font-weight:500;margin:10px 0 6px}
   .can p{color:var(--muted);font-size:14px}
+  .strengths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .str{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+  .si{width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(22,166,182,.35),rgba(115,217,194,.2));border:1px solid rgba(115,217,194,.35)}
+  .si svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .str h3{font-size:17px;font-weight:500}
+  .str p{color:var(--muted);font-size:14px;margin-top:2px}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   .card{padding:30px;border-radius:24px;background:var(--glass);border:1px solid var(--line);transition:.25s}
   .card:hover{background:var(--glass2);transform:translateY(-3px)}
@@ -148,6 +154,7 @@
     .stats{grid-template-columns:repeat(2,1fr)}
     .cards,.skills{grid-template-columns:1fr}
     .can{grid-template-columns:1fr 1fr}
+    .strengths{grid-template-columns:1fr}
     section{padding:72px 0}
   }
 </style>
@@ -226,11 +233,17 @@
       <p class="subhead">More than just writing code.</p>
       <p class="lead">I believe great software development requires more than technical knowledge. It takes analytical thinking, attention to detail, adaptability, and a commitment to delivering quality results.</p>
     </div>
-    <div class="cards">
-      <div class="card reveal"><div class="num">01 — Full Stack</div><h3>Front-end and back-end, to spec</h3><p>Developed and improved websites mainly with Vue.js and JavaScript, building features aligned with system architecture and specifications.</p></div>
-      <div class="card reveal"><div class="num">02 — UX/UI</div><h3>Complex workflows, made clear</h3><p>Analyzed client requirements and designed UX/UI screens that turn complex workflows into clear, user-friendly interfaces.</p></div>
-      <div class="card reveal"><div class="num">03 — Quality</div><h3>Testing that saves time</h3><p>Moved system testing from manual to automated with TypeScript, and tested, debugged and monitored websites before and after launch.</p></div>
-      <div class="card reveal"><div class="num">04 — Problem Solving</div><h3>Hands-on troubleshooting</h3><p>Diagnosed root causes and repaired machines on-site as a service engineer — a systematic, detail-oriented approach carried into software.</p></div>
+    <div class="strengths">
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>Analytical Thinking</h3><p>Thinks systematically and understands problems from multiple angles.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><h3>Problem Solving</h3><p>Identifies root causes and finds the right solutions.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Attention to Detail</h3><p>Pays close attention to detail and checks work for accuracy.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><div><h3>Adaptability</h3><p>Adapts quickly to new technologies and environments.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><div><h3>Continuous Learning</h3><p>Always ready to learn and develop new skills.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>Quality Focus</h3><p>Prioritizes the quality and accuracy of every system.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg></span><div><h3>User-Centric Mindset</h3><p>Keeps users' needs and experience at the center.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><h3>Technical Versatility</h3><p>A broad foundation across multiple areas of technology.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg></span><div><h3>Team Collaboration</h3><p>Works well with teams and coordinates effectively.</p></div></div>
+      <div class="str reveal"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><h3>Responsibility</h3><p>Accountable and committed to the goals of the work.</p></div></div>
     </div>
   </div>
 </section>
