@@ -104,7 +104,8 @@
   /* highlight */
   .highlight{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:40px;border-radius:28px;
      background:linear-gradient(135deg,rgba(23,78,166,.55),rgba(22,166,182,.3));border:1px solid var(--line)}
-  .flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:26px;font-weight:500}
+  .flow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,1.65vw,22px);font-weight:500}
+  @media (max-width:600px){.flow{flex-wrap:wrap;white-space:normal}}
   .flow .from{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(229,255,245,.4)}
   .flow .arrow{color:var(--mint)}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
