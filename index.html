@@ -257,6 +257,20 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
 .ai-tool::before{content:"✦";font-size:.8em}
 @media (max-width:900px){.ai-card{grid-template-columns:1fr}.ai-tools{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.ai-card::before{animation:none}}
+/* team project card */
+.project-card{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;text-align:left}
+.pj-main{min-width:0}
+.pj-main h3{margin:6px 0 8px;font-size:24px}
+.pj-main > p{margin:0;color:var(--muted)}
+.pj-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card .pj-feats p{margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(7,26,61,.35);color:var(--ice);font-size:13px;line-height:1.3}
+.card p.pj-role{margin:14px 0 0;color:var(--mint);font-weight:600;font-size:14px}
+.pj-side{display:flex;flex-direction:column;align-items:flex-end;gap:16px;max-width:300px}
+.pj-side .tech{justify-content:flex-end}
+.pj-link{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--mint));color:#06213f;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pj-link:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(115,217,194,.35)}
+.pj-link svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:900px){.project-card{grid-template-columns:1fr}.pj-side{align-items:flex-start;max-width:none}.pj-side .tech{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -355,6 +369,19 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
       <div>
         <div class="flow"><span class="from">Manual testing</span><span class="arrow">→</span><span>Automated with TypeScript</span></div>
         <p class="lead">At Hirate Technical Corporation (Japan), transitioned the team's system testing from manual to automated tests written in TypeScript, reducing system testing time.</p>
+      </div>
+    </div>
+    <div class="card project-card reveal">
+      <div class="pj-main">
+        <div class="eyebrow">Team project</div>
+        <h3>Shop Program — Spare Parts Shop System</h3>
+        <p>A web system for a tractor and heavy-machinery spare parts shop with 5,000+ part numbers, replacing the shop's old program one module at a time. Built together with a team.</p>
+        <div class="pj-feats"><p>Part search in Thai and English</p><p>Filter by brand, model, and system</p><p>Part register with shelf locations</p></div>
+        <p class="pj-role">My role: UX/UI design and Front-End development</p>
+      </div>
+      <div class="pj-side">
+        <div class="tech"><span class="lg tx">Next.js</span><span class="lg tx">TypeScript</span><span class="lg tx">PostgreSQL</span><span class="lg tx">Drizzle ORM</span><span class="lg tx">shadcn/ui</span><span class="lg tx">Claude Code</span></div>
+        <a class="pj-link" href="https://github.com/premphongprayoon/shop-program" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.880-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.030 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.170c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg><span class="pj-lt">View on GitHub</span></a>
       </div>
     </div>
   </div>
@@ -510,6 +537,6 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
   });
 })();
 </script>
-<script src="i18n.js?v=24"></script>
+<script src="i18n.js?v=25"></script>
 </body>
 </html>
