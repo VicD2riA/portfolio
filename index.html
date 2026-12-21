@@ -210,6 +210,17 @@
 html[lang="th"] .hero h1{font-weight:700;letter-spacing:-1px}
 /* highlight: center both columns vertically */
 .highlight{align-items:center}
+/* text ticker */
+.ticker{position:relative;overflow:hidden;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(115,217,194,.07),rgba(7,26,61,.35) 50%,rgba(115,217,194,.07));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-group{display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(26px,3.6vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.tk-solid{color:var(--ice)}
+.tk-outline{color:transparent;-webkit-text-stroke:1.5px var(--mint)}
+.tk-grad{background:linear-gradient(90deg,var(--teal),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk-star{display:inline-block;color:var(--mint);font-size:.6em;animation:tkspin 6s linear infinite}
+@keyframes tkspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tk-track,.tk-star{animation:none}}
 </style>
 </head>
 <body>
@@ -248,6 +259,13 @@ html[lang="th"] .hero h1{font-weight:700;letter-spacing:-1px}
     <a class="scroll-cue" href="#capabilities"><span class="sc-t">Discover my work</span><span class="chev" aria-hidden="true"><i></i><i></i><i></i></span></a>
   </div>
 </header>
+
+<div class="ticker" role="marquee" aria-label="Code. Create. Innovate. Building Digital Solutions. Turning Ideas into Technology.">
+  <div class="tk-track" aria-hidden="true">
+    <div class="tk-group"><span class="tk-solid">Code.</span><span class="tk-outline">Create.</span><span class="tk-grad">Innovate.</span><span class="tk-star">✦</span><span class="tk-solid">Building Digital Solutions</span><span class="tk-star">✦</span><span class="tk-outline">Turning Ideas into Technology</span><span class="tk-star">✦</span></div>
+    <div class="tk-group"><span class="tk-solid">Code.</span><span class="tk-outline">Create.</span><span class="tk-grad">Innovate.</span><span class="tk-star">✦</span><span class="tk-solid">Building Digital Solutions</span><span class="tk-star">✦</span><span class="tk-outline">Turning Ideas into Technology</span><span class="tk-star">✦</span></div>
+  </div>
+</div>
 
 <section id="capabilities">
   <div class="wrap">
