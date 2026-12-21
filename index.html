@@ -241,6 +241,22 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
 @keyframes headSweep{0%{width:0;opacity:1}55%{width:240px;opacity:1}100%{width:240px;opacity:0}}
 @keyframes arriveUp{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.scroll-cue.go::after,.scroll-cue.go .chev i,section.arrive .head::after,section.arrive .head > *{animation:none}}
+/* AI skill card */
+.ai-card{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden;text-align:left;border-color:rgba(115,217,194,.45);background:linear-gradient(120deg,rgba(22,166,182,.22),rgba(115,217,194,.07) 55%,rgba(7,26,61,.3))}
+.ai-card::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(115,217,194,.14) 50%,transparent 65%);transform:translateX(-100%);animation:aiShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes aiShine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.ai-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(115,217,194,.14);border:1px solid rgba(115,217,194,.4);color:var(--mint)}
+.ai-ic svg{width:28px;height:28px;fill:currentColor}
+.ai-body{min-width:0}
+.ai-body h3{margin:0 0 6px;font-size:20px}
+.ai-body > p{margin:0;color:var(--muted)}
+.ai-uses{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card .ai-uses p{margin:0;padding:6px 12px;border-radius:999px;border:1px solid rgba(115,217,194,.3);background:rgba(7,26,61,.35);color:var(--ice);font-size:13px;line-height:1.3}
+.ai-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.ai-tool{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;border:1px solid rgba(115,217,194,.35);background:rgba(115,217,194,.12);color:var(--mint);font-size:14px;font-weight:600;white-space:nowrap}
+.ai-tool::before{content:"✦";font-size:.8em}
+@media (max-width:900px){.ai-card{grid-template-columns:1fr}.ai-tools{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.ai-card::before{animation:none}}
 </style>
 </head>
 <body>
@@ -407,6 +423,15 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
       <div class="skl-item"><span class="skl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10"/><path d="M18 10v1a5 5 0 0 1-5 5H6"/></svg></span><h3>Development Tools</h3><p>Managing development workflows and source code.</p><div class="tech"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy">Git</span><span class="lg tx">Microsoft Office</span></div></div>
       <div class="skl-item"><span class="skl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3>System Analysis &amp; UX/UI</h3><p>Understanding user requirements and designing suitable system solutions.</p><div class="tech"><span class="lg tx">Requirement Analysis</span><span class="lg tx">UX/UI Design</span><span class="lg tx">System Design</span></div></div>
     </div>
+    <div class="card ai-card reveal">
+      <span class="ai-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9zM19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span>
+      <div class="ai-body">
+        <h3>AI-Assisted Development</h3>
+        <p>Using AI tools in my daily work to write code, solve problems, and prepare documentation faster and more efficiently.</p>
+        <div class="ai-uses"><p>Writing and reviewing code</p><p>Debugging and problem-solving</p><p>Documentation and requirements analysis</p></div>
+      </div>
+      <div class="ai-tools"><span class="ai-tool">ChatGPT</span><span class="ai-tool">Claude</span><span class="ai-tool">Gemini</span></div>
+    </div>
   </div>
 </section>
 
@@ -485,6 +510,6 @@ section.arrive .head > *:nth-child(3){animation-delay:.16s}
   });
 })();
 </script>
-<script src="i18n.js?v=23"></script>
+<script src="i18n.js?v=24"></script>
 </body>
 </html>
