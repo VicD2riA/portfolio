@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Program Demo</title>
+<meta name="claude:search" content="Interactive demo of a spare parts shop system. Search parts by number, name, size or machine, open details with stock and substitutes, use a cart, and add a part through a four-step form. Thai and English, sample data.">
+<meta name="description" content="Portfolio demo of a spare parts shop system. All data is invented.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-thai@5/index.css">
+<style>
+:root{color-scheme:light;--brand:#1d4a34;--brand2:#143726;--soft:#e7f0ea;--ink:#2b3036;--ink2:#5b636d;--bg:#f2f4f3;--line:#d5dae0;--tag:#f2b705;--tagsoft:#fff4cc;--info:#2f4a7a;--infosoft:#eef2f8;--pair:#0b5e57;--pairsoft:#ddf1ee;--danger:#b42318;--dsoft:#fdecea;--link:#1d5c8a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Variable","Noto Sans Thai Variable","Noto Sans Thai",system-ui,sans-serif;font-feature-settings:"tnum" 1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:600;line-height:1.3}
+h2{font-size:18px;font-weight:600;line-height:1.4}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+svg{flex:none}
+.note{background:var(--tagsoft);border-bottom:1px solid #e6cf73;padding:8px 20px;font-size:14px;display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:space-between}
+.note a{color:var(--link)}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 38px)}
+.side{background:var(--brand);color:#fff;padding:20px 12px}
+.side-in{position:sticky;top:20px;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:700;font-size:18px;padding:0 10px 14px}
+.nav{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;text-align:left;width:100%;color:#fff}
+.nav:hover{background:rgba(255,255,255,.12)}
+.nav[aria-current=page]{background:#fff;color:var(--brand);font-weight:600}
+.count{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;text-align:center;font-size:13px;font-weight:600}
+.lang{display:flex;margin-top:14px;border:1px solid rgba(255,255,255,.3);border-radius:8px;overflow:hidden}
+.lang button{flex:1;min-height:40px;color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:var(--brand);font-weight:600}
+main{padding:24px;min-width:0}
+.wrap{max-width:1240px;margin:auto}
+.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.top>div{flex:1;min-width:220px}
+.sub{color:var(--ink2);font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.pri{background:var(--brand);color:#fff}.pri:hover{background:var(--brand2)}
+.pri:disabled{background:#e6e9ed;color:var(--ink2)}
+.sec{border:1px solid var(--line);background:#fff}.sec:hover{background:var(--soft)}
+.fld{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 12px}
+.fld::placeholder{color:#6d757f}
+label,.lab{display:block;font-size:14px;font-weight:500}
+label .fld,.lab+.fld,.lab+.opts{margin-top:6px}
+.find{display:grid;grid-template-columns:264px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px}
+.filters{padding:16px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tabs button{min-height:44px;border-radius:8px;font-size:14px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--brand);color:#fff}
+.clear{color:var(--danger);min-height:44px;font-weight:600;border:1px solid #f3c5bf;border-radius:8px}
+.clear:hover{background:var(--dsoft)}
+.sbar{display:flex;gap:10px}
+#ftoggle{display:none}
+.try{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:14px;color:var(--ink2)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:36px;padding:0 12px;color:var(--ink)}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+.rhead,.row{display:grid;grid-template-columns:52px minmax(0,1fr) 120px 86px 72px 48px;gap:12px;align-items:center;padding:10px 14px}
+.rhead{font-size:13px;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--line)}
+.row{position:relative;border-bottom:1px solid #e6e9ed}
+.row:last-child{border:0}
+.row:hover,.row.on{background:#f3f8f5}
+.pic{width:52px;height:52px;background:#eceff1;border-radius:8px;display:grid;place-items:center;color:#4b5a53}
+.open{padding:0;text-align:left;width:100%}
+.open::after{content:"";position:absolute;inset:0}
+.pno{display:block;font-weight:600;font-size:14px;color:var(--link)}
+.pname{display:block;font-weight:500}
+.pth{display:block;font-size:14px;color:var(--ink2)}
+.stars{color:#8a6200;font-size:13px;white-space:nowrap}
+.gen{color:var(--brand);font-size:13px;font-weight:600}
+.stock b{color:#2e7d4f}.stock b.no{color:var(--danger)}
+.shelf{background:var(--tag);border:1px solid #c99400;border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px;display:inline-block}
+.plus{position:relative;z-index:1;width:44px;height:44px;border-radius:10px;background:var(--soft);color:var(--brand);font-size:22px;font-weight:600;line-height:1}
+.plus:hover:not(:disabled){background:#cfe3d6}
+.plus:disabled{background:#eceff1;color:#6d757f}
+.pill{display:inline-block;border-radius:6px;font-size:13px;padding:1px 8px;margin:4px 6px 0 0;font-weight:500}
+.ps{background:var(--infosoft);color:var(--info)}.pw{background:var(--pairsoft);color:var(--pair)}.pd{background:#eceff1}
+.empty{padding:48px 20px;text-align:center;color:var(--ink2)}
+.empty .btn{margin-top:14px}
+dialog{border:0;padding:0;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(20,40,30,.4)}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(400px,100vw);max-width:none}
+.drawer[open]{display:flex;flex-direction:column;animation:sl .25s ease-out}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.dh{display:flex;gap:12px;align-items:start;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh>div{flex:1}
+.x{width:44px;height:44px;border-radius:8px;font-size:22px;margin:-6px -8px 0 0}.x:hover{background:#eceff1}
+.db{padding:18px 20px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:20px}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px}.df .btn{flex:1}
+.big{height:150px;background:#eceff1;border-radius:12px;display:grid;place-items:center;color:#4b5a53}
+.big svg{width:92px;height:92px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--ink2)}
+.box b{display:block;font-size:18px;color:var(--ink)}
+.rel{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.rel:hover{background:var(--soft)}.rel span:first-child{flex:1}
+.cart{border-radius:12px;width:min(560px,calc(100vw - 24px));max-height:86vh}
+.cart[open]{display:flex;flex-direction:column}
+.cl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e6e9ed}
+.cl>div:first-child{flex:1;min-width:0}
+.qty{display:flex;align-items:center;gap:2px}.qty button{width:40px;height:40px;border:1px solid var(--line);border-radius:8px}.qty b{width:32px;text-align:center}
+.steps{display:flex;gap:8px;margin-bottom:16px}
+.steps button{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:500;text-align:left}
+.steps button:disabled{color:var(--ink2);background:transparent}
+.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#eceff1;color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.steps .cur{border-color:var(--brand)}.steps .cur i,.steps .done i{background:var(--brand);color:#fff}
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.form{padding:22px;min-height:330px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 22px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts .chip{min-height:44px}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;margin:8px 0 20px}
+.shelves button{height:68px;border:1px solid var(--line);border-radius:12px;font-size:19px;font-weight:600}
+.shelves button[aria-pressed=true]{background:var(--tag);border-color:#c99400}
+.err{color:var(--danger);font-size:14px;margin-top:4px;min-height:21px}
+.prev{padding:18px}.prev .big{margin:12px 0}
+.foot{display:flex;align-items:center;gap:10px;margin-top:16px}.foot p{flex:1;color:var(--danger);font-size:14px}
+dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px 16px;margin:12px 0 0}dt{color:var(--ink2)}dd{margin:0;font-weight:500}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+@media(max-width:1080px){.find{grid-template-columns:1fr}#ftoggle{display:inline-flex}.filters{display:none}.filters.show{display:flex}}
+@media(max-width:820px){
+.app{display:block}.side{padding:8px 12px;position:sticky;top:0;z-index:5}.side-in{position:static;flex-direction:row;align-items:center;gap:4px}.logo{display:none}.nav{width:auto;padding:0 10px;font-size:14px;gap:6px;white-space:nowrap}.nav svg{display:none}.lang{margin:0 0 0 auto}.lang button{padding:0 9px;font-size:14px}
+main{padding:16px 12px}.rhead{display:none}.row{grid-template-columns:52px minmax(0,1fr) 44px;gap:4px 12px}.row .pic{grid-row:1/3}.row .c-main{grid-column:2}.row .c-brand{display:none}.row .c-stock{grid-column:2;grid-row:2;font-size:14px}.row .c-shelf{grid-column:2;grid-row:2;justify-self:end}.row .c-add{grid-column:3;grid-row:1/3}
+.wiz{grid-template-columns:1fr}.steps span{display:none}.steps button{justify-content:center}.form{padding:16px}.g2{grid-template-columns:1fr}.foot{flex-wrap:wrap}.foot p{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note"><span id="noteText"></span><a id="back" href="https://nattawat-sk.github.io/portfolio/#highlight"></a></div>
+<div class="app">
+  <div class="side"><div class="side-in" id="side"></div></div>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<dialog class="drawer" id="drawer" aria-labelledby="dTitle"></dialog>
+<dialog class="cart" id="cartDlg" aria-labelledby="cTitle"></dialog>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+var W={
+th:{note:'เดโมสำหรับพอร์ตโฟลิโอ ข้อมูลทั้งหมดเป็นข้อมูลสมมติ และจะกลับเป็นค่าเริ่มต้นเมื่อรีเฟรช',back:'กลับไปที่พอร์ตโฟลิโอ',find:'ค้นหาอะไหล่',add:'เพิ่มอะไหล่',cart:'ตะกร้า',findSub:'ค้นด้วยรหัส ชื่อไทย ชื่ออังกฤษ หรือรุ่นเครื่องจักร',ph:'เช่น kd2008, ไส้กรอง, seal',filters:'ตัวกรอง',group:'กลุ่ม',size:'ขนาด',machine:'เครื่องจักร',type:'ประเภทอะไหล่',brand:'ยี่ห้ออะไหล่',btype:'ชนิด',gen:'แท้',oem:'OEM',grade:'เกรด',shelf:'ชั้นวาง',any:'ทั้งหมด',inner:'วงใน (มม.)',outer:'วงนอก (มม.)',thick:'หนา (มม.)',tol:'คลาดเคลื่อนได้ ± (มม.)',mbrand:'ยี่ห้อเครื่องจักร',model:'รุ่น',system:'ระบบ',clear:'ล้างตัวกรอง',tryit:'ลองค้น:',found:'พบ {n} รายการ',part:'อะไหล่',stock:'ในร้าน',none:'ไม่พบอะไหล่ที่ตรงกัน',noneSub:'ลองใช้คำที่สั้นลง หรือล้างตัวกรอง',subs:'ใช้แทนกันได้',withs:'ใช้ร่วมกัน',spec:'ขนาด',stocks:'สต็อก',shop:'หน้าร้าน',store:'โกดังหลัง',fits:'ใช้กับรุ่น',addCart:'ใส่ตะกร้า',out:'หน้าร้านหมด',close:'ปิด',added:'ใส่ {p} ลงตะกร้าแล้ว',max:'หน้าร้านมีเท่านี้',cartEmpty:'ตะกร้ายังว่าง',cartEmptySub:'กด + ที่รายการอะไหล่เพื่อใส่ตะกร้า',pieces:'รวม {n} ชิ้น',emptyCart:'ล้างตะกร้า',remove:'ลดจำนวน',more:'เพิ่มจำนวน',addSub:'ช่องที่มี * ต้องกรอก',s1:'ข้อมูลหลัก',s2:'ขนาดและรุ่นที่ใช้',s3:'ชั้นวาง',s4:'ตรวจทาน',no:'รหัสอะไหล่',nth:'ชื่อภาษาไทย',nen:'ชื่อภาษาอังกฤษ',dup:'มีรหัสนี้ในระบบแล้ว',choose:'เลือก',prev:'ตัวอย่าง',missing:'ยังขาด: ',next:'ถัดไป',backb:'ย้อนกลับ',save:'บันทึกอะไหล่',cancel:'ยกเลิก',saved:'บันทึก {p} แล้ว',atleast:'เลือกอย่างน้อย 1 ชั้น',notset:'ไม่ได้ระบุ',step:'ขั้นที่',thumb:'ไม่บังคับ'},
+en:{note:'Portfolio demo. All data is invented and resets when you refresh.',back:'Back to portfolio',find:'Find parts',add:'Add part',cart:'Cart',findSub:'Search by part number, Thai or English name, or machine model',ph:'e.g. kd2008, ไส้กรอง, seal',filters:'Filters',group:'Group',size:'Size',machine:'Machine',type:'Part type',brand:'Part brand',btype:'Brand type',gen:'Genuine',oem:'OEM',grade:'Grade',shelf:'Shelf',any:'Any',inner:'Inner Ø (mm)',outer:'Outer Ø (mm)',thick:'Thickness (mm)',tol:'Tolerance ± (mm)',mbrand:'Machine brand',model:'Model',system:'System',clear:'Clear filters',tryit:'Try:',found:'{n} found',part:'Part',stock:'In shop',none:'No matching parts',noneSub:'Try a shorter word, or clear the filters.',subs:'Substitutes',withs:'Use together',spec:'Size',stocks:'Stock',shop:'Shop',store:'Back store',fits:'Fits models',addCart:'Add to cart',out:'None in shop',close:'Close',added:'{p} added to cart',max:'No more in the shop',cartEmpty:'Your cart is empty',cartEmptySub:'Press + on a part to add it.',pieces:'{n} pieces',emptyCart:'Empty cart',remove:'One fewer',more:'One more',addSub:'Fields marked * are required',s1:'Identity',s2:'Size and fit',s3:'Shelf',s4:'Review',no:'Part number',nth:'Thai name',nen:'English name',dup:'This part number already exists',choose:'Choose',prev:'Preview',missing:'Missing: ',next:'Next',backb:'Back',save:'Save part',cancel:'Cancel',saved:'{p} saved',atleast:'Choose at least one shelf',notset:'Not set',step:'Step',thumb:'Optional'}};
+var TYPES={filter:['ไส้กรอง','Filter'],seal:['ซีลและโอริง','Seal & O-ring'],gasket:['ปะเก็น','Gasket'],hose:['ท่อและสาย','Hose & pipe'],bearing:['ลูกปืน','Bearing'],belt:['สายพาน','Belt'],pump:['ปั๊ม','Pump'],tooth:['เล็บบุ้งกี๋','Bucket tooth']};
+var SYS={engine:['เครื่องยนต์','Engine'],hyd:['ไฮดรอลิก','Hydraulic'],drive:['ระบบขับเคลื่อน','Drivetrain'],body:['ช่วงงาน','Attachment']};
+var MACH={Nakaton:['KD200-8','KD130-7'],Sabaitrac:['ST5000','ST7040'],Bergwolf:['BW320','BW90']};
+var SHELVES=['NA1','NA2','NA3','NB1','NB2','RS1','RS2','RS3'];
+function P(no,en,th,type,brand,g,dim,shop,store,shelf,fits,sys,subs,withs){return{no:no,en:en,th:th,type:type,brand:brand,g:g,dim:dim,shop:shop,store:store,shelf:shelf,fits:fits,sys:sys,subs:subs||[],withs:withs||[]}}
+var G='G',parts=[
+P('NK-1100-21','Engine oil filter','ไส้กรองน้ำมันเครื่อง','filter','Nakaton',G,[62,93,142],12,30,['NA1'],['KD200-8','KD130-7'],'engine',['FT-2101'],['NK-1100-35']),
+P('FT-2101','Engine oil filter','ไส้กรองน้ำมันเครื่อง','filter','Filtora',3,[62,93,140],24,40,['NA1'],['KD200-8','KD130-7'],'engine',['NK-1100-21']),
+P('NK-1100-35','Fuel filter','ไส้กรองโซล่า','filter','Nakaton',G,[25,80,150],7,12,['NA1'],['KD200-8'],'engine',['FT-2140'],['NK-1100-21']),
+P('FT-2140','Fuel filter','ไส้กรองโซล่า','filter','Filtora',2,[25,80,148],0,18,['NA2'],['KD200-8','BW320'],'engine',['NK-1100-35']),
+P('BW-7702','Hydraulic return filter','ไส้กรองไฮดรอลิก','filter','Bergwolf',G,[88,150,310],3,4,['NA2'],['BW320'],'hyd'),
+P('SB-3310','Air filter, outer','ไส้กรองอากาศลูกนอก','filter','Sabaitrac',G,[110,200,330],5,8,['NA3'],['ST5000','ST7040'],'engine',[],['SB-3311']),
+P('SB-3311','Air filter, inner','ไส้กรองอากาศลูกใน','filter','Sabaitrac',G,[80,105,310],6,6,['NA3'],['ST5000','ST7040'],'engine',[],['SB-3310']),
+P('SL-0304','O-ring','โอริง','seal','Sealora',3,[30,38,4],85,200,['RS1'],['KD200-8','ST5000','BW90'],'hyd',['SL-0303']),
+P('SL-0303','O-ring','โอริง','seal','Sealora',2,[29.5,37.5,4],60,100,['RS1'],['KD130-7','ST5000'],'hyd',['SL-0304']),
+P('SL-0505','O-ring','โอริง','seal','Sealora',3,[50,60,5],42,80,['RS1'],['KD200-8','BW320'],'hyd'),
+P('NK-4207','Crankshaft front oil seal','ซีลข้อเหวี่ยงหน้า','seal','Nakaton',G,[75,100,12],4,2,['RS2'],['KD200-8'],'engine',['SL-7510'],['NK-5001']),
+P('SL-7510','Crankshaft front oil seal','ซีลข้อเหวี่ยงหน้า','seal','Sealora',2,[75,100,12],9,10,['RS2'],['KD200-8'],'engine',['NK-4207']),
+P('BW-4410','Boom cylinder seal kit','ชุดซีลกระบอกบูม','seal','Bergwolf',G,[90,120,15],2,1,['RS3'],['BW320'],'hyd',[],['HX-1204']),
+P('NK-5001','Cylinder head gasket','ปะเก็นฝาสูบ','gasket','Nakaton',G,[107,0,1.8],3,3,['NB1'],['KD200-8'],'engine',['OR-5107'],['NK-4207']),
+P('OR-5107','Cylinder head gasket','ปะเก็นฝาสูบ','gasket','Orbix',2,[107,0,1.6],5,6,['NB1'],['KD200-8','KD130-7'],'engine',['NK-5001']),
+P('SB-5120','Exhaust manifold gasket','ปะเก็นท่อไอเสีย','gasket','Sabaitrac',G,[48,72,2],0,5,['NB1'],['ST5000'],'engine'),
+P('HX-1204','Hydraulic hose 1/2 in, 1.2 m','สายไฮดรอลิก 1/2 นิ้ว 1.2 ม.','hose','Orbix',3,[12.7,22,1200],14,20,['NB2'],['KD200-8','BW320','BW90'],'hyd',[],['BW-4410']),
+P('SB-6015','Upper radiator hose','ท่อยางหม้อน้ำบน','hose','Sabaitrac',G,[45,55,380],4,4,['NB2'],['ST7040'],'engine'),
+P('OR-6205','Ball bearing','ลูกปืนเม็ดกลม','bearing','Orbix',3,[25,52,15],32,50,['RS2'],['ST5000','ST7040','BW90'],'drive'),
+P('OR-6310','Ball bearing','ลูกปืนเม็ดกลม','bearing','Orbix',2,[50,110,27],8,10,['RS2'],['KD130-7','BW90'],'drive'),
+P('SB-8840','Fan belt','สายพานพัดลม','belt','Sabaitrac',G,[0,0,10],11,15,['NA3'],['ST5000'],'engine',['OR-8841']),
+P('OR-8841','Fan belt','สายพานพัดลม','belt','Orbix',1,[0,0,10],20,25,['NA3'],['ST5000','ST7040'],'engine',['SB-8840']),
+P('BW-9001','Water pump','ปั๊มน้ำ','pump','Bergwolf',G,[0,0,0],1,1,['RS3'],['BW90','BW320'],'engine'),
+P('OR-9950','Bucket tooth','เล็บบุ้งกี๋','tooth','Orbix',3,[0,0,0],40,60,['RS3'],['KD200-8','BW320'],'body')
+];
+var IC={filter:'<rect x="12" y="8" width="24" height="32" rx="4"/><path d="M12 15h24M12 33h24M18 15v18M24 15v18M30 15v18"/>',seal:'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="10"/>',gasket:'<rect x="6" y="14" width="36" height="20" rx="4"/><circle cx="16" cy="24" r="5"/><circle cx="32" cy="24" r="5"/>',hose:'<path d="M8 36c0-14 10-6 16-14S30 10 40 12M14 38c0-10 8-4 14-12S32 18 40 18M6 34h10v6H6z"/>',bearing:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="11.500" r="3"/><circle cx="24" cy="36.500" r="3"/><circle cx="11.500" cy="24" r="3"/><circle cx="36.500" cy="24" r="3"/>',belt:'<path d="M14 12h20a12 12 0 0 1 0 24H14a12 12 0 0 1 0-24zM15 17h18a7 7 0 0 1 0 14H15a7 7 0 0 1 0-14z"/>',pump:'<circle cx="22" cy="26" r="13"/><circle cx="22" cy="26" r="5"/><path d="M22 13V7h16v10h-6"/>',tooth:'<path d="M14 8h20l-3 18-7 15-7-15zM17 18h14"/>'};
+function ic(t){return '<svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true">'+(IC[t]||'<rect x="10" y="10" width="28" height="28" rx="6" stroke-dasharray="4 4"/>')+'</svg>'}
+var $=function(s,r){return(r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var lang='en';try{lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang'))==='th'?'th':'en'}catch(e){}
+function t(k,v){return W[lang][k].replace(/\{.\}/,v===undefined?'':v)}
+function L(a){return a?a[lang==='th'?0:1]:''}
+function by(no){return parts.filter(function(p){return p.no===no})[0]}
+function norm(s){return String(s).toLowerCase().replace(/[\s\-\/.,]/g,'')}
+var view='find',tab='group',f={q:''},cart={},w,showF=false,sel='';
+function blank(){return{step:0,max:0,no:'',th:'',en:'',type:'',brand:'',g:'',d:['','',''],fits:[],shelf:[]}}
+w=blank();
+function qtyAll(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function badge(p){return p.g===G?'<span class="gen">'+t('gen')+'</span>':p.g?'<span class="stars" title="OEM '+t('grade')+' '+'CBA'[p.g-1]+'">OEM '+'★★★'.slice(0,p.g)+'☆☆'.slice(0,3-p.g)+'</span>':''}
+function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function side(){
+ document.documentElement.lang=lang;$('#noteText').textContent=t('note');$('#back').textContent=t('back');
+ function n(id,path,extra){return'<button class="nav" data-nav="'+id+'"'+(view===id?' aria-current="page"':'')+'><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'+t(id)+(extra||'')+'</button>'}
+ var q=qtyAll();
+ $('#side').innerHTML='<div class="logo">Shop Program</div>'+n('find','<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')+n('add','<path d="M12 5v14M5 12h14"/>')+n('cart','<path d="M3 4h2l2.500 12h10L20 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',q?'<span class="count">'+q+'</span>':'')+'<div class="lang"><button data-lang="th" aria-pressed="'+(lang==='th')+'">ไทย</button><button data-lang="en" aria-pressed="'+(lang==='en')+'">EN</button></div>'}
+function opt(v,l,c){return'<option value="'+esc(v)+'"'+(String(c||'')===String(v)?' selected':'')+'>'+esc(l)+'</option>'}
+function selF(k,list,dis){return'<label>'+t(k)+'<select class="fld" data-f="'+k+'"'+(dis?' disabled':'')+'>'+opt('',t('any'),f[k])+list.map(function(x){return opt(x[0],x[1],f[k])}).join('')+'</select></label>'}
+function same(a){return a.map(function(x){return[x,x]})}
+function dict(o){return Object.keys(o).map(function(k){return[k,L(o[k])]})}
+function brands(){return parts.map(function(p){return p.brand}).filter(function(b,i,a){return a.indexOf(b)===i}).sort()}
+function numF(k,ph){return'<label>'+t(k)+'<input class="fld" type="number" min="0" step="any" inputmode="decimal" data-f="'+k+'" value="'+esc(f[k]||'')+'" placeholder="'+ph+'"></label>'}
+function filtersH(){
+ var h='<div class="tabs" role="tablist">'+['group','size','machine'].map(function(k){return'<button role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+t(k)+'</button>'}).join('')+'</div>';
+ if(tab==='group')h+=selF('type',dict(TYPES))+selF('brand',same(brands()))+selF('btype',[['gen',t('gen')],['oem',t('oem')]])+selF('grade',[['3','A ★★★'],['2','B ★★'],['1','C ★']],f.btype==='gen')+selF('shelf',same(SHELVES));
+ if(tab==='size')h+=selF('type',dict(TYPES))+numF('inner','30')+numF('outer','38')+numF('thick','4')+numF('tol','1');
+ if(tab==='machine')h+=selF('mbrand',same(Object.keys(MACH)))+selF('model',same(f.mbrand?MACH[f.mbrand]:[].concat.apply([],Object.keys(MACH).map(function(k){return MACH[k]}))))+selF('system',dict(SYS));
+ $('#filters').innerHTML=h+'<button class="clear" data-act="clear">'+t('clear')+'</button>'}
+function search(){
+ var words=f.q.toLowerCase().split(/\s+/).map(norm).filter(Boolean),tol=Number(f.tol||0)+1e-9;
+ return parts.filter(function(p){
+  var hay=norm([p.no,p.en,p.th,p.brand,L(TYPES[p.type]),TYPES[p.type].join(' '),p.fits.join(' ')].join('|'));
+  function dim(k,i){return !f[k]||(p.dim[i]>0&&Math.abs(p.dim[i]-Number(f[k]))<=tol)}
+  return words.every(function(x){return hay.indexOf(x)>=0})&&(!f.type||p.type===f.type)&&(!f.brand||p.brand===f.brand)&&(!f.btype||(p.g===G)===(f.btype==='gen'))&&(!f.grade||String(p.g)===f.grade)&&(!f.shelf||p.shelf.indexOf(f.shelf)>=0)&&dim('inner',0)&&dim('outer',1)&&dim('thick',2)&&(!f.mbrand||p.fits.some(function(m){return MACH[f.mbrand].indexOf(m)>=0}))&&(!f.model||p.fits.indexOf(f.model)>=0)&&(!f.system||p.sys===f.system)})}
+function results(){
+ var r=search();$('#count').textContent=t('found',r.length);
+ $('#list').innerHTML=r.length?'<div class="rhead"><span></span><span>'+t('part')+'</span><span>'+t('brand')+'</span><span>'+t('stock')+'</span><span>'+t('shelf')+'</span><span></span></div>'+r.map(function(p){
+  var d=p.dim.filter(Boolean).join(' × ');
+  return'<div class="row'+(sel===p.no?' on':'')+'"><div class="pic">'+ic(p.type)+'</div><div class="c-main"><button class="open" data-open="'+esc(p.no)+'"><span class="pno">'+esc(p.no)+'</span><span class="pname">'+esc(lang==='th'?p.th:p.en)+'</span><span class="pth">'+esc(lang==='th'?p.en:p.th)+'</span></button>'+(d?'<span class="pill pd">'+d+'</span>':'')+(p.subs.length?'<span class="pill ps">'+t('subs')+' '+p.subs.length+'</span>':'')+(p.withs.length?'<span class="pill pw">'+t('withs')+' '+p.withs.length+'</span>':'')+'</div><div class="c-brand">'+esc(p.brand)+'<br>'+badge(p)+'</div><div class="c-stock stock"><b class="'+(p.shop?'':'no')+'">● '+p.shop+'</b></div><div class="c-shelf"><span class="shelf">'+p.shelf[0]+'</span></div><div class="c-add"><button class="plus" data-add="'+esc(p.no)+'" aria-label="'+esc(t('addCart')+' '+p.no)+'"'+(p.shop?'':' disabled')+'>+</button></div></div>'}).join(''):'<div class="empty"><h2>'+t('none')+'</h2><p>'+t('noneSub')+'</p><button class="btn sec" data-act="clear">'+t('clear')+'</button></div>'}
+function findV(){
+ $('#view').innerHTML='<div class="top"><div><h1>'+t('find')+'</h1><p class="sub">'+t('findSub')+'</p></div><button class="btn pri" data-nav="add">+ '+t('add')+'</button></div><div class="find"><aside class="panel filters'+(showF?' show':'')+'" id="filters" aria-label="'+t('filters')+'"></aside><section><div class="sbar"><input class="fld" id="q" type="search" value="'+esc(f.q)+'" placeholder="'+t('ph')+'" aria-label="'+t('find')+'"><button class="btn sec" id="ftoggle" data-act="ftoggle" aria-expanded="'+showF+'">'+t('filters')+'</button></div><div class="try">'+t('tryit')+['kd2008','ไส้กรอง','seal','bearing'].map(function(x){return'<button class="chip" data-try="'+x+'">'+x+'</button>'}).join('')+'<span style="margin-left:auto" id="count" role="status"></span></div><div class="panel" id="list"></div></section></div>';
+ filtersH();results()}
+function relH(list,k){return list.length?'<div><h3 class="lab">'+t(k)+'</h3>'+list.map(by).filter(Boolean).map(function(o){return'<button class="rel" data-open="'+esc(o.no)+'"><span><b class="pno">'+esc(o.no)+'</b>'+esc(lang==='th'?o.th:o.en)+' · '+esc(o.brand)+'</span><span class="stock"><b class="'+(o.shop?'':'no')+'">● '+o.shop+'</b></span></button>'}).join('')+'</div>':''}
+function drawer(no){
+ var p=by(no),d=$('#drawer');if(!p)return;sel=no;
+ var dims=['inner','outer','thick'].map(function(k,i){return p.dim[i]?'<div class="box">'+t(k)+'<b>'+p.dim[i]+'</b></div>':''}).join('');
+ d.innerHTML='<div class="dh"><div><span class="pno">'+esc(p.no)+'</span><h2 id="dTitle">'+esc(lang==='th'?p.th:p.en)+'</h2><p class="sub">'+esc(lang==='th'?p.en:p.th)+'</p><p class="sub">'+esc(p.brand)+' '+badge(p)+'</p></div><button class="x" data-act="close" aria-label="'+t('close')+'">×</button></div><div class="db"><div class="big">'+ic(p.type)+'</div>'+(dims?'<div><h3 class="lab">'+t('spec')+'</h3><div class="boxes">'+dims+'</div></div>':'')+'<div><h3 class="lab">'+t('stocks')+'</h3><div class="boxes" style="grid-template-columns:1fr 1fr"><div class="box">'+t('shop')+'<b>'+p.shop+'</b>'+p.shelf.map(function(s){return'<span class="shelf">'+s+'</span> '}).join('')+'</div><div class="box">'+t('store')+'<b>'+p.store+'</b></div></div></div>'+(p.fits.length?'<div><h3 class="lab">'+t('fits')+'</h3>'+p.fits.map(function(m){return'<span class="pill pd">'+m+'</span>'}).join('')+'</div>':'')+relH(p.subs,'subs')+relH(p.withs,'withs')+'</div><div class="df"><button class="btn pri" data-add="'+esc(p.no)+'"'+(p.shop?'':' disabled')+'>'+t(p.shop?'addCart':'out')+'</button></div>';
+ if(!d.open)d.showModal();$('.db',d).scrollTop=0}
+function cartV(){
+ var d=$('#cartDlg'),k=Object.keys(cart);
+ d.innerHTML='<div class="dh"><div><h2 id="cTitle">'+t('cart')+'</h2></div><button class="x" data-act="close" aria-label="'+t('close')+'">×</button></div><div class="db" style="gap:0">'+(k.length?k.map(function(no){var p=by(no);return'<div class="cl"><div><b class="pno">'+esc(no)+'</b>'+esc(lang==='th'?p.th:p.en)+' <span class="shelf">'+p.shelf[0]+'</span></div><div class="qty"><button data-q="-1" data-no="'+esc(no)+'" aria-label="'+t('remove')+' '+esc(no)+'">−</button><b>'+cart[no]+'</b><button data-q="1" data-no="'+esc(no)+'" aria-label="'+t('more')+' '+esc(no)+'">+</button></div></div>'}).join(''):'<div class="empty"><h2>'+t('cartEmpty')+'</h2><p>'+t('cartEmptySub')+'</p></div>')+'</div>'+(k.length?'<div class="df" style="align-items:center"><b style="flex:1">'+t('pieces',qtyAll())+'</b><button class="btn sec" style="flex:none" data-act="emptycart">'+t('emptyCart')+'</button></div>':'');
+ if(!d.open)d.showModal()}
+function addC(no,n){var p=by(no),q=(cart[no]||0)+n;if(q>p.shop){toast(t('max')+' ('+p.shop+')');return}if(q<1)delete cart[no];else cart[no]=q;side();if(n>0&&!$('#cartDlg').open)toast(t('added',no))}
+/* wizard */
+function dup(){return parts.some(function(p){return norm(p.no)===norm(w.no)})&&norm(w.no)!==''}
+function miss(s){var m=[];if(s===0){if(!w.no.trim())m.push(t('no'));else if(dup())m.push(t('dup'));if(!w.type)m.push(t('type'));if(!w.th.trim())m.push(t('nth'));if(!w.en.trim())m.push(t('nen'));if(!w.brand.trim())m.push(t('brand'));if(!w.g)m.push(t('btype'))}if(s===2&&!w.shelf.length)m.push(t('atleast'));return m}
+function chipB(a,v,l,on){return'<button type="button" class="chip" data-'+a+'="'+v+'" aria-pressed="'+on+'">'+l+'</button>'}
+function txt(k,l,ph){return'<label>'+l+' *<input class="fld" data-w="'+k+'" maxlength="60" value="'+esc(w[k])+'" placeholder="'+esc(ph)+'" autocomplete="off"></label>'}
+function addV(){
+ var s=w.step,h='';
+ if(s===0)h='<div class="g2"><div>'+txt('no',t('no'),'AB-1234')+'<p class="err" id="dup" role="status"></p></div><label>'+t('type')+' *<select class="fld" data-w="type">'+opt('',t('choose'),w.type)+dict(TYPES).map(function(x){return opt(x[0],x[1],w.type)}).join('')+'</select></label>'+txt('th',t('nth'),'ซีลข้อเหวี่ยงหน้า')+txt('en',t('nen'),'Front oil seal')+txt('brand',t('brand'),'Orbix')+'<div><span class="lab">'+t('btype')+' *</span><div class="opts">'+chipB('g','G',t('gen'),w.g===G)+[3,2,1].map(function(n){return chipB('g',n,'OEM '+'★★★'.slice(0,n),w.g===n)}).join('')+'</div></div></div>';
+ if(s===1)h='<h2>'+t('spec')+' <span class="sub">('+t('thumb')+')</span></h2><div class="g3">'+['inner','outer','thick'].map(function(k,i){return'<label>'+t(k)+'<input class="fld" type="number" min="0" step="any" data-d="'+i+'" value="'+esc(w.d[i])+'"></label>'}).join('')+'</div><h2>'+t('fits')+' <span class="sub">('+t('thumb')+')</span></h2>'+Object.keys(MACH).map(function(b){return'<p class="lab" style="margin:12px 0 6px">'+b+'</p><div class="opts">'+MACH[b].map(function(m){return chipB('fit',m,m,w.fits.indexOf(m)>=0)}).join('')+'</div>'}).join('');
+ if(s===2)h='<h2>'+t('atleast')+' *</h2><div class="shelves" style="margin-top:14px">'+SHELVES.map(function(x){return'<button type="button" data-shelf="'+x+'" aria-pressed="'+(w.shelf.indexOf(x)>=0)+'">'+x+'</button>'}).join('')+'</div>';
+ if(s===3)h='<h2>'+t('s4')+'</h2><dl>'+[[t('no'),w.no],[t('nth'),w.th],[t('nen'),w.en],[t('type'),L(TYPES[w.type])],[t('brand'),w.brand],[t('spec'),w.d.filter(Boolean).join(' × ')],[t('fits'),w.fits.join(', ')],[t('shelf'),w.shelf.join(', ')]].map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1]||t('notset'))+'</dd>'}).join('')+'</dl>';
+ $('#view').innerHTML='<div class="top"><div><h1>'+t('add')+'</h1><p class="sub">'+t('addSub')+'</p></div></div><nav class="steps" aria-label="'+t('step')+'">'+[0,1,2,3].map(function(i){var l=t('s'+(i+1));return'<button data-step="'+i+'" class="'+(i===s?'cur':i<w.max?'done':'')+'" aria-label="'+(i+1)+' '+l+'"'+(i===s?' aria-current="step"':'')+(i>w.max?' disabled':'')+'><i>'+(i<w.max&&i!==s?'✓':i+1)+'</i><span>'+l+'</span></button>'}).join('')+'</nav><div class="wiz"><section class="panel form">'+h+'</section><aside class="panel prev" id="prev"></aside></div><div class="foot" id="foot"></div>';
+ wLive()}
+function wLive(){
+ var s=w.step,m=miss(s),e=$('#dup');if(e)e.textContent=dup()?t('dup'):'';
+ $('#prev').innerHTML='<span class="sub">'+t('prev')+'</span><div class="big">'+ic(w.type)+'</div><span class="pno">'+esc(w.no||t('no'))+'</span><h2>'+esc((lang==='th'?w.th:w.en)||t(lang==='th'?'nth':'nen'))+'</h2><p class="sub">'+esc(lang==='th'?w.en:w.th)+'</p><p>'+esc(w.brand)+' '+badge(w)+'</p>'+w.fits.map(function(x){return'<span class="pill pd">'+x+'</span>'}).join('')+(w.shelf.length?'<p style="margin-top:10px">'+w.shelf.map(function(x){return'<span class="shelf">'+x+'</span> '}).join('')+'</p>':'');
+ var all=!miss(0).length&&!miss(2).length;
+ $('#foot').innerHTML='<p>'+(m.length?t('missing')+esc(m.join(', ')):'')+'</p><button class="btn sec" data-act="'+(s?'wback':'wcancel')+'">'+t(s?'backb':'cancel')+'</button>'+(s<3?'<button class="btn pri" data-act="wnext"'+(m.length?' disabled':'')+'>'+t('next')+'</button>':'<button class="btn pri" data-act="wsave"'+(all?'':' disabled')+'>'+t('save')+'</button>')}
+function go(v){if(v==='cart'){cartV();return}view=v;render();window.scrollTo(0,0)}
+function render(){side();if(view==='find')findV();else addV()}
+function clearF(){f={q:''};findV()}
+function tog(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1)}
+function keep(attr,val){var e=document.querySelector('['+attr+'="'+val+'"]');if(e)e.focus()}
+document.addEventListener('click',function(ev){
+ if(ev.target.tagName==='DIALOG'){var r=ev.target.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)ev.target.close();return}
+ var b=ev.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
+ if(d.nav)go(d.nav);
+ else if(d.lang){lang=d.lang;try{localStorage.setItem('lang',lang)}catch(e){}render();keep('data-lang',lang)}
+ else if(d.tab){tab=d.tab;f={q:f.q};filtersH();results();keep('data-tab',tab)}
+ else if(d.try){f.q=d.try;$('#q').value=d.try;results()}
+ else if(d.open){drawer(d.open)}
+ else if(d.add)addC(d.add,1);
+ else if(d.q){addC(d.no,Number(d.q));cartV();var e=document.querySelector('#cartDlg [data-no="'+d.no+'"][data-q="'+d.q+'"]')||$('#cartDlg .x');e.focus()}
+ else if(d.g){w.g=d.g===G?G:Number(d.g);addV();keep('data-g',d.g)}
+ else if(d.fit){tog(w.fits,d.fit);addV();keep('data-fit',d.fit)}
+ else if(d.shelf){tog(w.shelf,d.shelf);addV();keep('data-shelf',d.shelf)}
+ else if(d.step){var n=Number(d.step);if(n<=w.step||!miss(w.step).length){w.step=n;addV()}}
+ else if(d.act==='close')b.closest('dialog').close();
+ else if(d.act==='clear')clearF();
+ else if(d.act==='ftoggle'){showF=!showF;$('#filters').classList.toggle('show',showF);b.setAttribute('aria-expanded',showF)}
+ else if(d.act==='emptycart'){cart={};side();cartV()}
+ else if(d.act==='wback'){w.step--;addV()}
+ else if(d.act==='wcancel'){w=blank();go('find')}
+ else if(d.act==='wnext'){w.step++;w.max=Math.max(w.max,w.step);addV()}
+ else if(d.act==='wsave'){var no=w.no.trim();parts.unshift(P(no,w.en.trim(),w.th.trim(),w.type,w.brand.trim(),w.g,w.d.map(Number),0,0,w.shelf.slice(),w.fits.slice(),''));w=blank();f={q:no};go('find');toast(t('saved',no))}
+});
+document.addEventListener('input',function(ev){var e=ev.target,d=e.dataset;
+ if(e.id==='q'){f.q=e.value;results()}
+ else if(d.f){f[d.f]=e.value;if(d.f==='mbrand'){f.model='';filtersH();keep('data-f','mbrand')}if(d.f==='btype'){if(e.value==='gen')f.grade='';filtersH();keep('data-f','btype')}results()}
+ else if(d.w){w[d.w]=e.value;wLive()}
+ else if(d.d){w.d[d.d]=e.value;wLive()}});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|SELECT/.test(e.target.tagName)&&$('#q')&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus()}});
+$('#drawer').addEventListener('close',function(){var s=sel;sel='';if(view==='find'){results();var e=document.querySelector('#list [data-open="'+s+'"]');if(e)e.focus({preventScroll:true})}});
+render();
+})();
+</script>
+</body>
+</html>
